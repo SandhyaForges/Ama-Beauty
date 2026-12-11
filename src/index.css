@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-ama-bg: #FDF6F7;
+  --color-ama-blush: #F8E3E7;
+  --color-ama-rose: #9D4E5E;
+  --color-ama-rose-dark: #7F3A48;
+  --color-ama-ink: #2F191E;
+  --color-ama-muted: #6E4E55;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ama-bg);
+  color: var(--color-ama-ink);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
