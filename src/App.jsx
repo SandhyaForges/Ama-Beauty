@@ -9,11 +9,14 @@ import {
   ShoppingBag,
   Eye,
   Check,
+  MessageCircle,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
+import Silk from './components/Silk';
 import { PRODUCTS, PALETTE_SHADES, LIP_SHADES } from './data/products';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY } from './utils/whatsapp';
 
 const CATEGORIES = ['All', 'Eyes', 'Cheeks', 'Lips'];
 
@@ -88,13 +91,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDF6F7] text-[#2F191E]">
-      <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+    <div className="relative min-h-screen flex flex-col bg-[#FDF6F7] text-[#2F191E]">
+      {/* ReactBits Silk WebGL Background (grain = 0) */}
+      <div className="fixed inset-0 z-0 opacity-35">
+        <Silk speed={3.5} scale={1.1} color="#E9B4C0" noiseIntensity={0} rotation={0.15} />
+      </div>
 
-      <main className="flex-1">
-        {/* HERO SECTION */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#FBE9EC] via-[#FDF6F7] to-[#FDF6F7] pt-10 pb-16 sm:pt-16 sm:pb-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
+
+        <main className="flex-1">
+          {/* HERO SECTION */}
+          <section className="relative overflow-hidden bg-gradient-to-b from-[#FBE9EC]/80 via-[#FDF6F7]/75 to-transparent pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#EED9DD] text-xs font-semibold uppercase tracking-[0.2em] text-[#9D4E5E] shadow-2xs">
@@ -117,7 +126,7 @@ export default function App() {
                 designed to bring out your natural beauty.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#shop"
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white font-medium text-sm transition-all shadow-md hover:shadow-lg"
@@ -126,8 +135,17 @@ export default function App() {
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-medium text-sm transition-all shadow-md"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Chat on WhatsApp
+                </a>
+                <a
                   href="#palette"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-[#F8E3E7] text-[#2F191E] border border-[#EED9DD] font-medium text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 hover:bg-[#F8E3E7] text-[#2F191E] border border-[#EED9DD] font-medium text-sm transition-colors"
                 >
                   Explore 9-Pan Palette
                 </a>
@@ -560,18 +578,41 @@ export default function App() {
 
       {/* FOOTER */}
       <footer className="bg-[#2F191E] text-[#F8E3E7] py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-3">
             <span className="font-editorial text-xl font-semibold tracking-wide text-white">
               AMA BEAUTY
             </span>
             <span className="text-[#C7A5AC]">• Beauty with a purpose</span>
           </div>
-          <p className="text-[#C7A5AC]">
-            100% Vegan • Cruelty-Free • Made with love 💗
+
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/40 transition-colors font-medium"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            WhatsApp: {WHATSAPP_DISPLAY}
+          </a>
+
+          <p className="text-[#C7A5AC] text-center md:text-right">
+            © {new Date().getFullYear()} AMA Beauty. All rights reserved. • 100% Vegan &amp; Cruelty-Free 💗
           </p>
         </div>
       </footer>
+
+      {/* Floating WhatsApp Chat Button */}
+      <a
+        href={getWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl hover:scale-105 transition-all text-sm font-semibold"
+        aria-label="Chat on WhatsApp"
+      >
+        <MessageCircle className="w-5 h-5" />
+        <span className="hidden sm:inline">WhatsApp Us</span>
+      </a>
 
       <ProductModal
         product={activeProduct}
@@ -587,6 +628,7 @@ export default function App() {
         onRemove={handleRemoveItem}
         onClear={() => setCart([])}
       />
+      </div>
     </div>
   );
 }

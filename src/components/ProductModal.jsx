@@ -1,5 +1,6 @@
-import { X, Check, Heart, ShoppingBag } from 'lucide-react';
+import { X, Check, Heart, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function ProductModal({ product, onClose, onAddToCart }) {
   const [selectedVariant, setSelectedVariant] = useState(0);
@@ -121,7 +122,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
             </ul>
           </div>
 
-          <div className="mt-8 pt-5 border-t border-[#EED9DD] flex items-center gap-3">
+          <div className="mt-8 pt-5 border-t border-[#EED9DD] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               type="button"
               onClick={() => {
@@ -133,12 +134,17 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               <ShoppingBag className="w-4 h-4" />
               Add to Bag — ${product.price}
             </button>
-            <div
-              className="p-3.5 rounded-full bg-[#F8E3E7] text-[#9D4E5E]"
-              title="100% Vegan & Cruelty-Free"
+            <a
+              href={getWhatsAppUrl(
+                `Hi AMA Beauty! 💗 I'd like to order "${product.name}" (Shade: ${variant.name}) — $${product.price}.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-medium text-sm transition-colors shadow-sm"
             >
-              <Heart className="w-4 h-4 fill-current" />
-            </div>
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp
+            </a>
           </div>
         </div>
       </div>

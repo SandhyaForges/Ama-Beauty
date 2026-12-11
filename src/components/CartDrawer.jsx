@@ -1,5 +1,6 @@
-import { X, Plus, Minus, Trash2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, Plus, Minus, Trash2, Sparkles, CheckCircle2, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
+import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemove, onClear }) {
   const [checkedOut, setCheckedOut] = useState(false);
@@ -161,17 +162,30 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
 
         {/* Footer */}
         {!checkedOut && items.length > 0 && (
-          <div className="p-6 border-t border-[#EED9DD] bg-white">
-            <div className="flex items-center justify-between text-sm mb-4">
+          <div className="p-6 border-t border-[#EED9DD] bg-white space-y-2.5">
+            <div className="flex items-center justify-between text-sm mb-2">
               <span className="text-[#6E4E55]">Subtotal</span>
               <span className="text-lg font-semibold text-[#2F191E]">${subtotal.toFixed(2)}</span>
             </div>
+            <a
+              href={getWhatsAppUrl(
+                `Hi AMA Beauty! 💗 I'd like to place an order:\n${items
+                  .map((i) => `• ${i.qty}x ${i.name} (${i.variantName}) - $${(i.price * i.qty).toFixed(2)}`)
+                  .join('\n')}\nTotal: $${subtotal.toFixed(2)}`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-medium text-sm transition-colors shadow-md"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Order via WhatsApp • ${subtotal.toFixed(2)}
+            </a>
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full py-3.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white font-medium text-sm transition-colors shadow-md cursor-pointer"
+              className="w-full py-3 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white font-medium text-sm transition-colors cursor-pointer"
             >
-              Complete Order • ${subtotal.toFixed(2)}
+              Complete Order Request
             </button>
           </div>
         )}
