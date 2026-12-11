@@ -119,21 +119,20 @@ export const PRODUCTS = [
     category: 'Lips',
     price: 3.5,
     badge: 'Vegan Formula',
-    image: '/images/products/IMG_1557.jpg',
+    image: '/images/products/IMG_1550.jpg',
     gallery: [
-      '/images/products/IMG_1557.jpg',
       '/images/products/IMG_1550.jpg',
       '/images/products/IMG_1576.jpg',
     ],
     description:
-      'Cushiony, high-shine lip gloss in sleek blush-pink and gold packaging. Formulated with nourishing Shea Butter (Butyrospermum Parkii) and Tocopherol (Vitamin E) so lips feel soft, plump, and hydrated all day.',
+      'Cushiony, high-shine lip gloss in sleek blush-pink AMA Beauty packaging. Formulated with nourishing Shea Butter (Butyrospermum Parkii) and Tocopherol (Vitamin E) so lips feel soft, plump, and hydrated all day.',
     highlights: [
       'Enriched with Shea Butter & Vitamin E',
       'Non-sticky luminous shine',
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Petal Pink', hex: '#D46A84', image: '/images/products/IMG_1557.jpg' },
+      { name: 'Petal Pink', hex: '#D46A84', image: '/images/products/IMG_1550.jpg' },
       { name: 'Crimson Touch', hex: '#C41E30', image: '/images/products/IMG_1550.jpg' },
       { name: 'Warm Nude', hex: '#A66E4E', image: '/images/products/IMG_1576.jpg' },
     ],

@@ -25,7 +25,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
             <img
               src="/images/logo.png"
               alt="AMA Beauty"
-              className="h-20 sm:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-14 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </a>
 
