@@ -1,22 +1,21 @@
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Navbar({ cartCount, onOpenCart }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
     { label: 'Shop', href: '#shop' },
-    { label: '9-Pan Palette', href: '#palette' },
-    { label: 'Lip Swatches', href: '#swatches' },
+    { label: 'Why AMA', href: '#why-ama' },
     { label: 'Our Story', href: '#story' },
   ];
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Main Nav (complimentary shipping bar removed) */}
       <nav className="bg-[#FDF6F7]/92 backdrop-blur-md border-b border-[#EED9DD]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 sm:h-28 flex items-center justify-between gap-6">
-          {/* Left Corner: Larger Official Logo */}
+          {/* Left Corner: Official Logo */}
           <a
             href="#"
             className="flex items-center shrink-0 group"
@@ -29,17 +28,25 @@ export default function Navbar({ cartCount, onOpenCart }) {
             />
           </a>
 
-          {/* Center: Navigation Tabs */}
+          {/* Center: Clean Navigation Tabs */}
           <div className="hidden md:flex items-center gap-2 bg-white/80 border border-[#EED9DD] rounded-full px-3 py-1.5 shadow-2xs">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-4 py-1.5 rounded-full text-sm font-medium text-[#6E4E55] hover:text-[#9D4E5E] hover:bg-[#F8E3E7]/70 transition-all tracking-wide whitespace-nowrap"
+                className="px-5 py-1.5 rounded-full text-sm font-medium text-[#6E4E55] hover:text-[#9D4E5E] hover:bg-[#F8E3E7]/70 transition-all tracking-wide whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-1.5 rounded-full text-sm font-medium text-[#6E4E55] hover:text-[#25D366] hover:bg-[#25D366]/10 transition-all tracking-wide whitespace-nowrap"
+            >
+              Contact
+            </a>
           </div>
 
           {/* Right Corner: Bag + Mobile Menu */}

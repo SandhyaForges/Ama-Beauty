@@ -131,9 +131,7 @@ export const PRODUCTS = [
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Petal Pink', hex: '#D46A84', image: '/images/products/IMG_1550.jpg' },
-      { name: 'Crimson Touch', hex: '#C41E30', image: '/images/products/IMG_1550.jpg' },
-      { name: 'Warm Nude', hex: '#A66E4E', image: '/images/products/IMG_1550.jpg' },
+      { name: 'Signature Pink', hex: '#D46A84', image: '/images/products/IMG_1550.jpg' },
     ],
   },
   {
@@ -154,7 +152,6 @@ export const PRODUCTS = [
     ],
     variants: [
       { name: 'Petal Lilac Glow', hex: '#D08BAE', image: '/images/products/IMG_1530.jpg' },
-      { name: 'Champagne Rose', hex: '#E3B4BD', image: '/images/products/IMG_1530.jpg' },
     ],
   },
   {
@@ -167,7 +164,6 @@ export const PRODUCTS = [
     image: '/images/products/IMG_1576.jpg',
     gallery: [
       '/images/products/IMG_1576.jpg',
-      '/images/products/IMG_1550.jpg',
     ],
     description:
       'Ultra-creamy, long-wearing lip liner that glides on effortlessly without tugging. Shapes, defines, and pairs seamlessly with our Lip Gloss for fuller-looking lips.',
@@ -177,9 +173,7 @@ export const PRODUCTS = [
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Rich Cocoa', hex: '#7C4D3A', image: '/images/products/IMG_1576.jpg' },
-      { name: 'Warm Nude', hex: '#A66E4E', image: '/images/products/IMG_1550.jpg' },
-      { name: 'Crimson Touch', hex: '#C41E30', image: '/images/products/IMG_1576.jpg' },
+      { name: 'Classic Rose', hex: '#9D4E5E', image: '/images/products/IMG_1576.jpg' },
     ],
   },
   {
