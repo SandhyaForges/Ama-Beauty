@@ -13,17 +13,18 @@ import Navbar from './components/Navbar';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import Silk from './components/Silk';
-import { PRODUCTS, PALETTE_SHADES, LIP_SHADES } from './data/products';
+import { PRODUCTS, PALETTE_SHADES, LIP_SHADES, formatOMR } from './data/products';
 import { getWhatsAppUrl, WHATSAPP_DISPLAY } from './utils/whatsapp';
 
-const CATEGORIES = ['All', 'Eyes', 'Cheeks', 'Lips'];
+const CATEGORIES = ['All', 'Eyes', 'Lips', 'Face', 'Cheeks'];
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeProduct, setActiveProduct] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState([]);
-  const [activeShade, setActiveShade] = useState(PALETTE_SHADES[7]);
+  const [cardVariantIdx, setCardVariantIdx] = useState({});
+  const [activeShade, setActiveShade] = useState(PALETTE_SHADES[7]); // Shiny default
   const [activeLipShade, setActiveLipShade] = useState(LIP_SHADES[0]);
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -36,7 +37,11 @@ export default function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   const handleAddToCart = (product, variant) => {
-    const variantName = variant?.name || product.variants[0]?.name || 'Standard';
+    const chosen = variant || product.variants[0];
+    const variantName = chosen?.name || 'Standard';
+    const variantHex = chosen?.hex || '#9D4E5E';
+    const itemImage = chosen?.image || product.image;
+
     setCart((prev) => {
       const existing = prev.find(
         (item) => item.id === product.id && item.variantName === variantName
@@ -54,8 +59,9 @@ export default function App() {
           id: product.id,
           name: product.name,
           price: product.price,
-          image: product.image,
+          image: itemImage,
           variantName,
+          variantHex,
           qty: 1,
         },
       ];
@@ -202,80 +208,117 @@ export default function App() {
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredProducts.map((product) => (
-                <article
-                  key={product.id}
-                  className="group bg-white/95 rounded-2xl border border-[#F0DFE3] overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
-                >
-                  <div
-                    onClick={() => setActiveProduct(product)}
-                    className="relative aspect-[4/4.5] overflow-hidden bg-[#FDF6F7] cursor-pointer"
-                  >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    {product.badge && (
-                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 text-[11px] font-medium text-[#9D4E5E]">
-                        {product.badge}
-                      </span>
-                    )}
-                    <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/95 text-[#2F191E] text-xs font-medium shadow-xs">
-                        <Eye className="w-3.5 h-3.5 text-[#9D4E5E]" /> Quick View
-                      </span>
-                    </div>
-                  </div>
+              {filteredProducts.map((product) => {
+                const vIdx = cardVariantIdx[product.id] ?? 0;
+                const activeVariant = product.variants[vIdx] || product.variants[0];
+                const cardImage = activeVariant?.image || product.image;
 
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <h3
-                          onClick={() => setActiveProduct(product)}
-                          className="font-editorial text-xl font-semibold text-[#2F191E] hover:text-[#9D4E5E] transition-colors cursor-pointer"
+                return (
+                  <article
+                    key={product.id}
+                    className="group bg-white/95 rounded-2xl border overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
+                    style={{ borderColor: `${activeVariant.hex}35` }}
+                  >
+                    <div
+                      onClick={() => setActiveProduct(product)}
+                      className="relative aspect-[4/4.5] overflow-hidden bg-[#FDF6F7] cursor-pointer"
+                    >
+                      <img
+                        src={cardImage}
+                        alt={product.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      {product.badge && (
+                        <span
+                          className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-white transition-colors"
+                          style={{ backgroundColor: activeVariant.hex }}
                         >
-                          {product.name}
-                        </h3>
-                        <span className="text-sm font-semibold text-[#9D4E5E] shrink-0">
-                          ${product.price}
+                          {product.badge}
+                        </span>
+                      )}
+                      <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-white/95 text-[#2F191E] text-xs font-medium shadow-xs">
+                          <Eye className="w-3.5 h-3.5" style={{ color: activeVariant.hex }} /> Quick View
                         </span>
                       </div>
-                      <p className="text-xs text-[#6E4E55] mt-0.5">{product.subtitle}</p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#F6ECEE] flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-1.5">
-                        {product.variants.map((v) => (
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h3
+                            onClick={() => setActiveProduct(product)}
+                            className="font-editorial text-xl font-semibold text-[#2F191E] hover:opacity-80 transition-colors cursor-pointer"
+                          >
+                            {product.name}
+                          </h3>
                           <span
-                            key={v.name}
-                            title={v.name}
-                            className="w-3.5 h-3.5 rounded-full border border-[#EED9DD]"
-                            style={{ backgroundColor: v.hex }}
-                          />
-                        ))}
+                            className="text-sm font-semibold shrink-0 transition-colors"
+                            style={{ color: activeVariant.hex }}
+                          >
+                            {formatOMR(product.price)}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#6E4E55] mt-0.5">{product.subtitle}</p>
+                        <p
+                          className="text-[11px] font-medium mt-1.5 transition-colors"
+                          style={{ color: activeVariant.hex }}
+                        >
+                          Shade: {activeVariant.name}
+                        </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => handleAddToCart(product, product.variants[0])}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8E3E7] hover:bg-[#9D4E5E] text-[#2F191E] hover:text-white text-xs font-medium transition-colors cursor-pointer"
-                      >
-                        <ShoppingBag className="w-3.5 h-3.5" />
-                        Add
-                      </button>
+                      <div className="mt-4 pt-3 border-t border-[#F6ECEE] flex items-center justify-between gap-3">
+                        {/* Clickable Color Swatches */}
+                        <div className="flex items-center gap-2">
+                          {product.variants.map((v, idx) => {
+                            const selected = vIdx === idx;
+                            return (
+                              <button
+                                key={v.name}
+                                type="button"
+                                title={v.name}
+                                onClick={() =>
+                                  setCardVariantIdx((prev) => ({ ...prev, [product.id]: idx }))
+                                }
+                                className={`w-5 h-5 rounded-full transition-transform cursor-pointer ${
+                                  selected ? 'scale-115 ring-2 ring-offset-1' : 'opacity-80 hover:opacity-100'
+                                }`}
+                                style={{
+                                  backgroundColor: v.hex,
+                                  ringColor: selected ? v.hex : undefined,
+                                }}
+                                aria-label={`Select shade ${v.name}`}
+                              />
+                            );
+                          })}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleAddToCart(product, activeVariant)}
+                          style={{ backgroundColor: activeVariant.hex }}
+                          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shadow-2xs"
+                        >
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          Add
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </section>
 
-          {/* COMPACT SHADES & SWATCHES SHOWCASE */}
+          {/* COMPACT SHADES & SWATCHES SHOWCASE — Color-Reactive */}
           <section id="palette" className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-8">
               {/* 9-Pan Palette Card */}
-              <div className="rounded-3xl bg-white/90 border border-[#F0DFE3] p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div
+                className="rounded-3xl bg-white/95 border p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300"
+                style={{ borderColor: `${activeShade.hex}45` }}
+              >
                 <div className="flex items-center gap-5">
                   <img
                     src="/images/products/IMG_1613.jpg"
@@ -283,14 +326,17 @@ export default function App() {
                     className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0"
                   />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9D4E5E]">
-                      9-Pan Shade Guide
+                    <p
+                      className="text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                      style={{ color: activeShade.hex }}
+                    >
+                      9-Pan Shade Guide • 5 OMR
                     </p>
                     <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2F191E] mt-1">
                       Nine Shades of Glow
                     </h3>
                     <p className="text-xs text-[#6E4E55] mt-1">
-                      Tap any shade below to preview its finish.
+                      Tap any shade below — the card transforms to match its tone.
                     </p>
                   </div>
                 </div>
@@ -303,27 +349,41 @@ export default function App() {
                         key={shade.name}
                         type="button"
                         onClick={() => setActiveShade(shade)}
-                        className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                        style={
                           isSelected
-                            ? 'bg-[#FDF6F7] border-[#9D4E5E]'
-                            : 'bg-white border-[#F0DFE3] hover:border-[#D9B6BE]'
+                            ? {
+                                backgroundColor: shade.hex,
+                                borderColor: shade.hex,
+                                color: '#FFFFFF',
+                              }
+                            : undefined
+                        }
+                        className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                          isSelected
+                            ? 'shadow-sm scale-[1.02]'
+                            : 'bg-white border-[#F0DFE3] text-[#2F191E] hover:border-[#D9B6BE]'
                         }`}
                       >
                         <span
-                          className="w-5 h-5 rounded-full shrink-0 border border-white shadow-2xs"
+                          className="w-5 h-5 rounded-full shrink-0 border border-white/70 shadow-2xs"
                           style={{ backgroundColor: shade.hex }}
                         />
-                        <span className="text-xs font-medium text-[#2F191E] truncate">
-                          {shade.name}
-                        </span>
+                        <span className="text-xs font-medium truncate">{shade.name}</span>
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FDF6F7] border border-[#F0DFE3] flex items-center gap-3.5">
+                {/* Color-reactive Selected Shade Card */}
+                <div
+                  className="p-4 rounded-2xl border flex items-center gap-3.5 transition-colors duration-300"
+                  style={{
+                    backgroundColor: `${activeShade.hex}18`,
+                    borderColor: `${activeShade.hex}55`,
+                  }}
+                >
                   <span
-                    className="w-10 h-10 rounded-full shrink-0 border-2 border-white shadow-xs"
+                    className="w-11 h-11 rounded-full shrink-0 border-2 border-white shadow-sm transition-colors"
                     style={{ backgroundColor: activeShade.hex }}
                   />
                   <div className="min-w-0">
@@ -331,7 +391,10 @@ export default function App() {
                       <span className="font-editorial text-xl font-semibold text-[#2F191E]">
                         {activeShade.name}
                       </span>
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-white text-[#9D4E5E] font-medium">
+                      <span
+                        className="text-[11px] px-2.5 py-0.5 rounded-full text-white font-medium transition-colors"
+                        style={{ backgroundColor: activeShade.hex }}
+                      >
                         {activeShade.finish}
                       </span>
                     </div>
@@ -340,23 +403,30 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Lip Swatches Card */}
+              {/* Lip Swatches Card — uses IMG_3739.PNG */}
               <div
                 id="swatches"
-                className="rounded-3xl bg-white/90 border border-[#F0DFE3] p-6 sm:p-8 flex flex-col justify-between gap-6"
+                className="rounded-3xl bg-white/95 border p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300"
+                style={{ borderColor: `${activeLipShade.hex}45` }}
               >
                 <div className="flex items-center gap-5">
                   <img
-                    src="/images/products/IMG_1503.jpg"
-                    alt="Lipstick Swatches"
+                    src="/images/products/IMG_3739.PNG"
+                    onError={(e) => {
+                      e.currentTarget.src = '/images/products/IMG_1550.jpg';
+                    }}
+                    alt="AMA Beauty Lip Swatches"
                     className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0"
                   />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9D4E5E]">
-                      True-to-Skin Swatches
+                    <p
+                      className="text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
+                      style={{ color: activeLipShade.hex }}
+                    >
+                      True-to-Skin Swatches • 3.5 OMR
                     </p>
                     <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2F191E] mt-1">
-                      Velvet Matte Lips
+                      Lip Gloss &amp; Liner
                     </h3>
                     <p className="text-xs text-[#6E4E55] mt-1">
                       Enriched with Shea Butter &amp; Vitamin E.
@@ -372,9 +442,17 @@ export default function App() {
                         key={lip.name}
                         type="button"
                         onClick={() => setActiveLipShade(lip)}
+                        style={
+                          selected
+                            ? {
+                                backgroundColor: `${lip.hex}18`,
+                                borderColor: lip.hex,
+                              }
+                            : undefined
+                        }
                         className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
                           selected
-                            ? 'bg-[#FDF6F7] border-[#9D4E5E]'
+                            ? 'shadow-2xs'
                             : 'bg-white border-[#F0DFE3] hover:border-[#D9B6BE]'
                         }`}
                       >
@@ -386,7 +464,9 @@ export default function App() {
                           <p className="text-xs font-semibold text-[#2F191E]">{lip.name}</p>
                           <p className="text-[11px] text-[#6E4E55] truncate">{lip.description}</p>
                         </div>
-                        {selected && <Check className="w-4 h-4 text-[#9D4E5E] shrink-0" />}
+                        {selected && (
+                          <Check className="w-4 h-4 shrink-0" style={{ color: lip.hex }} />
+                        )}
                       </button>
                     );
                   })}
@@ -395,10 +475,11 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleAddToCart(PRODUCTS[1], activeLipShade)}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white text-xs font-medium transition-colors cursor-pointer"
+                  style={{ backgroundColor: activeLipShade.hex }}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shadow-sm"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
-                  Add {activeLipShade.name} to Bag — $22
+                  Add {activeLipShade.name} Lip Gloss — {formatOMR(PRODUCTS[1].price)}
                 </button>
               </div>
             </div>

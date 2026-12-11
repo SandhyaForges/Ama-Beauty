@@ -1,4 +1,4 @@
-import { ShoppingBag, Sparkles, Menu, X } from 'lucide-react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Navbar({ cartCount, onOpenCart }) {
@@ -13,20 +13,10 @@ export default function Navbar({ cartCount, onOpenCart }) {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Announcement Bar */}
-      <div className="bg-[#9D4E5E] text-white text-xs sm:text-sm py-2 px-4 text-center tracking-wide font-medium">
-        <span className="inline-flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          <span>
-            Beauty, now closer to you • 100% Vegan &amp; Cruelty-Free • Complimentary shipping over $45
-          </span>
-        </span>
-      </div>
-
-      {/* Main Nav */}
-      <nav className="bg-[#FDF6F7]/90 backdrop-blur-md border-b border-[#EED9DD]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-          {/* Left Corner: Official Logo */}
+      {/* Main Nav (complimentary shipping bar removed) */}
+      <nav className="bg-[#FDF6F7]/92 backdrop-blur-md border-b border-[#EED9DD]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 sm:h-28 flex items-center justify-between gap-6">
+          {/* Left Corner: Larger Official Logo */}
           <a
             href="#"
             className="flex items-center shrink-0 group"
@@ -35,12 +25,12 @@ export default function Navbar({ cartCount, onOpenCart }) {
             <img
               src="/images/logo.png"
               alt="AMA Beauty"
-              className="h-14 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-20 sm:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </a>
 
           {/* Center: Navigation Tabs */}
-          <div className="hidden md:flex items-center gap-2 bg-white/70 border border-[#EED9DD] rounded-full px-3 py-1.5 shadow-2xs">
+          <div className="hidden md:flex items-center gap-2 bg-white/80 border border-[#EED9DD] rounded-full px-3 py-1.5 shadow-2xs">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -57,7 +47,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
             <button
               type="button"
               onClick={onOpenCart}
-              className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F8E3E7] hover:bg-[#9D4E5E] text-[#2F191E] hover:text-white transition-all duration-200 text-sm font-medium cursor-pointer"
+              className="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F8E3E7] hover:bg-[#9D4E5E] text-[#2F191E] hover:text-white transition-all duration-200 text-sm font-medium cursor-pointer"
               aria-label="Open shopping bag"
             >
               <ShoppingBag className="w-4 h-4" />

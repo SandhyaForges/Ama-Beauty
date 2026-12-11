@@ -1,6 +1,7 @@
-import { X, Check, Heart, ShoppingBag, MessageCircle } from 'lucide-react';
+import { X, Check, ShoppingBag, MessageCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { getWhatsAppUrl } from '../utils/whatsapp';
+import { formatOMR } from '../data/products';
 
 export default function ProductModal({ product, onClose, onAddToCart }) {
   const [selectedVariant, setSelectedVariant] = useState(0);
@@ -14,6 +15,17 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
   if (!product) return null;
 
   const variant = product.variants[selectedVariant] || product.variants[0];
+  const displayImage =
+    variant?.image || product.gallery[activeImage] || product.image;
+
+  const handleSelectVariant = (idx) => {
+    setSelectedVariant(idx);
+    const chosen = product.variants[idx];
+    if (chosen?.image) {
+      const galleryIdx = product.gallery.indexOf(chosen.image);
+      if (galleryIdx >= 0) setActiveImage(galleryIdx);
+    }
+  };
 
   return (
     <div
@@ -34,10 +46,13 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
         </button>
 
         {/* Left Image Gallery */}
-        <div className="bg-[#F8E3E7]/50 p-6 flex flex-col justify-between gap-4">
+        <div
+          className="p-6 flex flex-col justify-between gap-4 transition-colors duration-300"
+          style={{ backgroundColor: `${variant.hex}18` }}
+        >
           <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-white shadow-sm">
             <img
-              src={product.gallery[activeImage] || product.image}
+              src={product.gallery[activeImage] || displayImage}
               alt={product.name}
               className="w-full h-full object-cover"
             />
@@ -50,8 +65,11 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                   type="button"
                   onClick={() => setActiveImage(idx)}
                   className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
-                    activeImage === idx ? 'border-[#9D4E5E] scale-105' : 'border-transparent opacity-70 hover:opacity-100'
+                    activeImage === idx
+                      ? 'scale-105'
+                      : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
+                  style={activeImage === idx ? { borderColor: variant.hex } : undefined}
                 >
                   <img src={img} alt="" className="w-full h-full object-cover" />
                 </button>
@@ -64,11 +82,17 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
         <div className="p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#9D4E5E]">
+              <span
+                className="text-xs font-semibold uppercase tracking-widest transition-colors"
+                style={{ color: variant.hex }}
+              >
                 {product.category}
               </span>
               {product.badge && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F8E3E7] text-[#9D4E5E] font-medium">
+                <span
+                  className="text-[11px] px-2.5 py-0.5 rounded-full font-medium text-white transition-colors"
+                  style={{ backgroundColor: variant.hex }}
+                >
                   {product.badge}
                 </span>
               )}
@@ -78,35 +102,51 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               {product.name}
             </h3>
             <p className="text-sm text-[#6E4E55] mt-1">{product.subtitle}</p>
-            <p className="text-2xl font-semibold text-[#9D4E5E] mt-4">${product.price}</p>
+            <p
+              className="text-2xl font-semibold mt-4 transition-colors"
+              style={{ color: variant.hex }}
+            >
+              {formatOMR(product.price)}
+            </p>
 
             <p className="text-sm text-[#6E4E55] leading-relaxed mt-4">{product.description}</p>
 
-            {/* Shade / Variant Selector */}
+            {/* Shade / Variant Selector — color-reactive */}
             {product.variants.length > 0 && (
               <div className="mt-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#2F191E] mb-2.5">
-                  Shade: <span className="text-[#9D4E5E]">{variant.name}</span>
+                  Shade:{' '}
+                  <span style={{ color: variant.hex }} className="transition-colors">
+                    {variant.name}
+                  </span>
                 </p>
                 <div className="flex flex-wrap gap-2.5">
-                  {product.variants.map((v, idx) => (
-                    <button
-                      key={v.name}
-                      type="button"
-                      onClick={() => setSelectedVariant(idx)}
-                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all cursor-pointer ${
-                        selectedVariant === idx
-                          ? 'border-[#9D4E5E] bg-[#9D4E5E] text-white'
-                          : 'border-[#EED9DD] bg-white text-[#2F191E] hover:border-[#9D4E5E]'
-                      }`}
-                    >
-                      <span
-                        className="w-3.5 h-3.5 rounded-full border border-white/50 shadow-inner"
-                        style={{ backgroundColor: v.hex }}
-                      />
-                      {v.name}
-                    </button>
-                  ))}
+                  {product.variants.map((v, idx) => {
+                    const isSelected = selectedVariant === idx;
+                    return (
+                      <button
+                        key={v.name}
+                        type="button"
+                        onClick={() => handleSelectVariant(idx)}
+                        style={
+                          isSelected
+                            ? { backgroundColor: v.hex, borderColor: v.hex, color: '#FFFFFF' }
+                            : undefined
+                        }
+                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all cursor-pointer ${
+                          isSelected
+                            ? 'shadow-sm'
+                            : 'border-[#EED9DD] bg-white text-[#2F191E] hover:border-[#9D4E5E]'
+                        }`}
+                      >
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-white/60 shadow-inner"
+                          style={{ backgroundColor: v.hex }}
+                        />
+                        {v.name}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -115,7 +155,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
             <ul className="mt-6 space-y-2">
               {product.highlights.map((item) => (
                 <li key={item} className="flex items-center gap-2 text-xs text-[#6E4E55]">
-                  <Check className="w-4 h-4 text-[#9D4E5E] shrink-0" />
+                  <Check className="w-4 h-4 shrink-0" style={{ color: variant.hex }} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -129,14 +169,15 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
                 onAddToCart(product, variant);
                 onClose();
               }}
-              className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white font-medium text-sm transition-colors shadow-md cursor-pointer"
+              style={{ backgroundColor: variant.hex }}
+              className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full hover:opacity-90 text-white font-medium text-sm transition-all shadow-md cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              Add to Bag — ${product.price}
+              Add to Bag — {formatOMR(product.price)}
             </button>
             <a
               href={getWhatsAppUrl(
-                `Hi AMA Beauty! 💗 I'd like to order "${product.name}" (Shade: ${variant.name}) — $${product.price}.`
+                `Hi AMA Beauty! 💗 I'd like to order "${product.name}" (Shade: ${variant.name}) — ${formatOMR(product.price)}.`
               )}
               target="_blank"
               rel="noopener noreferrer"
