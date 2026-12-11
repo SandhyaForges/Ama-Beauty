@@ -122,7 +122,6 @@ export const PRODUCTS = [
     image: '/images/products/IMG_1550.jpg',
     gallery: [
       '/images/products/IMG_1550.jpg',
-      '/images/products/IMG_1576.jpg',
     ],
     description:
       'Cushiony, high-shine lip gloss in sleek blush-pink AMA Beauty packaging. Formulated with nourishing Shea Butter (Butyrospermum Parkii) and Tocopherol (Vitamin E) so lips feel soft, plump, and hydrated all day.',
@@ -134,7 +133,7 @@ export const PRODUCTS = [
     variants: [
       { name: 'Petal Pink', hex: '#D46A84', image: '/images/products/IMG_1550.jpg' },
       { name: 'Crimson Touch', hex: '#C41E30', image: '/images/products/IMG_1550.jpg' },
-      { name: 'Warm Nude', hex: '#A66E4E', image: '/images/products/IMG_1576.jpg' },
+      { name: 'Warm Nude', hex: '#A66E4E', image: '/images/products/IMG_1550.jpg' },
     ],
   },
   {

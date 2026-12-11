@@ -311,34 +311,40 @@ export default function App() {
             </div>
           </section>
 
-          {/* COMPACT SHADES & SWATCHES SHOWCASE — Color-Reactive */}
-          <section id="palette" className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-8">
-              {/* 9-Pan Palette Card */}
-              <div
-                className="rounded-3xl bg-white/95 border p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300"
-                style={{ borderColor: `${activeShade.hex}45` }}
-              >
-                <div className="flex items-center gap-5">
+          {/* 9-PAN PALETTE & LIP SWATCHES — Polished Editorial Rows */}
+          <section id="palette" className="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            {/* 9-Pan Palette Row */}
+            <div
+              className="rounded-3xl bg-white/95 border p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center transition-colors duration-300"
+              style={{ borderColor: `${activeShade.hex}45` }}
+            >
+              <div className="lg:col-span-5">
+                <div
+                  className="rounded-2xl overflow-hidden border-2 transition-colors duration-300 aspect-square bg-[#FDF6F7]"
+                  style={{ borderColor: `${activeShade.hex}40` }}
+                >
                   <img
                     src="/images/products/IMG_1613.jpg"
                     alt="9-Shade Rose Palette"
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0"
+                    className="w-full h-full object-cover"
                   />
-                  <div>
-                    <p
-                      className="text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
-                      style={{ color: activeShade.hex }}
-                    >
-                      9-Pan Shade Guide • 5 OMR
-                    </p>
-                    <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2F191E] mt-1">
-                      Nine Shades of Glow
-                    </h3>
-                    <p className="text-xs text-[#6E4E55] mt-1">
-                      Tap any shade below — the card transforms to match its tone.
-                    </p>
-                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div>
+                  <p
+                    className="text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+                    style={{ color: activeShade.hex }}
+                  >
+                    9-Pan Shade Guide • {formatOMR(PRODUCTS[0].price)}
+                  </p>
+                  <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2F191E] mt-1">
+                    Nine Shades of Glow
+                  </h3>
+                  <p className="text-sm text-[#6E4E55] mt-1">
+                    Tap any shade below — the preview and accents transform to match its exact color.
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2.5">
@@ -358,7 +364,7 @@ export default function App() {
                               }
                             : undefined
                         }
-                        className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                           isSelected
                             ? 'shadow-sm scale-[1.02]'
                             : 'bg-white border-[#F0DFE3] text-[#2F191E] hover:border-[#D9B6BE]'
@@ -376,65 +382,75 @@ export default function App() {
 
                 {/* Color-reactive Selected Shade Card */}
                 <div
-                  className="p-4 rounded-2xl border flex items-center gap-3.5 transition-colors duration-300"
+                  className="p-4 rounded-2xl border flex items-center justify-between gap-4 flex-wrap transition-colors duration-300"
                   style={{
                     backgroundColor: `${activeShade.hex}18`,
                     borderColor: `${activeShade.hex}55`,
                   }}
                 >
-                  <span
-                    className="w-11 h-11 rounded-full shrink-0 border-2 border-white shadow-sm transition-colors"
-                    style={{ backgroundColor: activeShade.hex }}
-                  />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-editorial text-xl font-semibold text-[#2F191E]">
-                        {activeShade.name}
-                      </span>
-                      <span
-                        className="text-[11px] px-2.5 py-0.5 rounded-full text-white font-medium transition-colors"
-                        style={{ backgroundColor: activeShade.hex }}
-                      >
-                        {activeShade.finish}
-                      </span>
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                    <span
+                      className="w-11 h-11 rounded-full shrink-0 border-2 border-white shadow-sm transition-colors"
+                      style={{ backgroundColor: activeShade.hex }}
+                    />
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-editorial text-xl font-semibold text-[#2F191E]">
+                          {activeShade.name}
+                        </span>
+                        <span
+                          className="text-[11px] px-2.5 py-0.5 rounded-full text-white font-medium transition-colors"
+                          style={{ backgroundColor: activeShade.hex }}
+                        >
+                          {activeShade.finish}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#6E4E55] mt-0.5">{activeShade.description}</p>
                     </div>
-                    <p className="text-xs text-[#6E4E55] mt-0.5">{activeShade.description}</p>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleAddToCart(PRODUCTS[0], {
+                        name: `${activeShade.name} (${activeShade.finish})`,
+                        hex: activeShade.hex,
+                        image: PRODUCTS[0].image,
+                      })
+                    }
+                    style={{ backgroundColor: activeShade.hex }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shrink-0 shadow-xs"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    Add Palette — {formatOMR(PRODUCTS[0].price)}
+                  </button>
                 </div>
               </div>
+            </div>
 
-              {/* Lip Swatches Card — uses IMG_3739.PNG */}
-              <div
-                id="swatches"
-                className="rounded-3xl bg-white/95 border p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300"
-                style={{ borderColor: `${activeLipShade.hex}45` }}
-              >
-                <div className="flex items-center gap-5">
-                  <img
-                    src="/images/products/IMG_3739.PNG"
-                    onError={(e) => {
-                      e.currentTarget.src = '/images/products/IMG_1550.jpg';
-                    }}
-                    alt="AMA Beauty Lip Swatches"
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0"
-                  />
-                  <div>
-                    <p
-                      className="text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors"
-                      style={{ color: activeLipShade.hex }}
-                    >
-                      True-to-Skin Swatches • 3.5 OMR
-                    </p>
-                    <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#2F191E] mt-1">
-                      Lip Gloss &amp; Liner
-                    </h3>
-                    <p className="text-xs text-[#6E4E55] mt-1">
-                      Enriched with Shea Butter &amp; Vitamin E.
-                    </p>
-                  </div>
+            {/* Lip Swatches Row — uses IMG_3739.PNG */}
+            <div
+              id="swatches"
+              className="rounded-3xl bg-white/95 border p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center transition-colors duration-300"
+              style={{ borderColor: `${activeLipShade.hex}45` }}
+            >
+              <div className="lg:col-span-7 space-y-5 order-2 lg:order-1">
+                <div>
+                  <p
+                    className="text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+                    style={{ color: activeLipShade.hex }}
+                  >
+                    True-to-Skin Lip Swatches
+                  </p>
+                  <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2F191E] mt-1">
+                    Lip Gloss &amp; Lip Liner
+                  </h3>
+                  <p className="text-sm text-[#6E4E55] mt-1">
+                    Enriched with Shea Butter &amp; Vitamin E. Choose your shade below.
+                  </p>
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="grid sm:grid-cols-2 gap-2.5">
                   {LIP_SHADES.map((lip) => {
                     const selected = activeLipShade.name === lip.name;
                     return (
@@ -450,7 +466,7 @@ export default function App() {
                               }
                             : undefined
                         }
-                        className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
                           selected
                             ? 'shadow-2xs'
                             : 'bg-white border-[#F0DFE3] hover:border-[#D9B6BE]'
@@ -472,15 +488,42 @@ export default function App() {
                   })}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleAddToCart(PRODUCTS[1], activeLipShade)}
-                  style={{ backgroundColor: activeLipShade.hex }}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shadow-sm"
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(PRODUCTS[1], activeLipShade)}
+                    style={{ backgroundColor: activeLipShade.hex }}
+                    className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shadow-sm"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    Add {activeLipShade.name} Lip Gloss — {formatOMR(PRODUCTS[1].price)}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(PRODUCTS[3], activeLipShade)}
+                    style={{ borderColor: activeLipShade.hex, color: activeLipShade.hex }}
+                    className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-white border hover:opacity-80 text-xs font-semibold transition-all cursor-pointer"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    Add {activeLipShade.name} Lip Liner — {formatOMR(PRODUCTS[3].price)}
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 order-1 lg:order-2">
+                <div
+                  className="rounded-2xl overflow-hidden border-2 transition-colors duration-300 aspect-square bg-[#FDF6F7]"
+                  style={{ borderColor: `${activeLipShade.hex}40` }}
                 >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  Add {activeLipShade.name} Lip Gloss — {formatOMR(PRODUCTS[1].price)}
-                </button>
+                  <img
+                    src="/images/products/IMG_3739.PNG"
+                    onError={(e) => {
+                      e.currentTarget.src = '/images/products/IMG_1550.jpg';
+                    }}
+                    alt="AMA Beauty Lip Swatches"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </section>
