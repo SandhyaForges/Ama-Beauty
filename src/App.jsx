@@ -101,113 +101,104 @@ export default function App() {
         <Navbar cartCount={cartCount} onOpenCart={() => setCartOpen(true)} />
 
         <main className="flex-1">
-          {/* HERO SECTION */}
-          <section className="relative overflow-hidden bg-gradient-to-b from-[#FBE9EC]/80 via-[#FDF6F7]/75 to-transparent pt-10 pb-16 sm:pt-16 sm:pb-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#EED9DD] text-xs font-semibold uppercase tracking-[0.2em] text-[#9D4E5E] shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                Welcome to AMA Beauty
-              </div>
-
-              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#2F191E] leading-[1.08] tracking-tight">
-                Beauty with a purpose,{' '}
-                <span className="italic font-normal text-[#9D4E5E]">
-                  confidence with every touch.
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#6E4E55] leading-relaxed max-w-xl">
-                At AMA Beauty, we believe that beauty should be kind to you and the world around
-                you. Our products are{' '}
-                <strong className="font-semibold text-[#2F191E]">vegan</strong>,{' '}
-                <strong className="font-semibold text-[#2F191E]">cruelty-free</strong>, and
-                designed to bring out your natural beauty.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <a
-                  href="#shop"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white font-medium text-sm transition-all shadow-md hover:shadow-lg"
-                >
-                  Shop Collection
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={getWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-medium text-sm transition-all shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  Chat on WhatsApp
-                </a>
-                <a
-                  href="#palette"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 hover:bg-[#F8E3E7] text-[#2F191E] border border-[#EED9DD] font-medium text-sm transition-colors"
-                >
-                  Explore 9-Pan Palette
-                </a>
-              </div>
-
-              {/* Trust Badges */}
-              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs font-medium text-[#6E4E55]">
-                <span className="inline-flex items-center gap-2">
-                  <Leaf className="w-4 h-4 text-[#9D4E5E]" /> 100% Vegan
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <Heart className="w-4 h-4 text-[#9D4E5E]" /> Cruelty-Free
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#9D4E5E]" /> Shea &amp; Vitamin E
-                </span>
-              </div>
-            </div>
-
-            {/* Right Visual Collage */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative mx-auto max-w-lg">
-                {/* Main Hero Product Flatlay */}
-                <div className="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[4/5]">
-                  <img
-                    src="/images/products/IMG_1557.jpg"
-                    alt="AMA Beauty 9-Shade Rose Palette and Velvet Matte Lipstick"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Top-Right Vegan Pill */}
-                <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-[#EED9DD] absolute -top-4 -right-4 text-xs font-semibold text-[#9D4E5E]">
-                  <Heart className="w-3.5 h-3.5 fill-current" />
-                  Vegan &amp; Cruelty-Free
-                </div>
-
-                {/* Floating Product Spotlight Card */}
-                <button
-                  type="button"
-                  onClick={() => setActiveProduct(PRODUCTS[3])}
-                  className="hidden sm:flex items-center gap-3.5 p-3 pr-5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-[#EED9DD] absolute -bottom-6 -left-6 hover:scale-[1.02] transition-transform cursor-pointer text-left"
-                >
-                  <img
-                    src="/images/products/IMG_1553.jpg"
-                    alt="Lovestruck 211 Blush — Berry Rose"
-                    className="w-16 h-16 rounded-xl object-cover"
-                  />
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9D4E5E]">
-                      Fan Favorite
-                    </p>
-                    <p className="font-editorial text-lg font-semibold text-[#2F191E]">
-                      Lovestruck 211 Blush
-                    </p>
-                    <p className="text-xs text-[#6E4E55]">$26 • Tap to explore</p>
+          {/* HERO SECTION — Editorial Container */}
+          <section className="pt-6 pb-14 sm:pt-10 sm:pb-20 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto">
+              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#F9ECEF] via-[#F5DCE1] to-[#ECCCD3] border border-[#EED9DD] shadow-xl grid lg:grid-cols-12 items-center">
+                {/* Left Copy */}
+                <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 space-y-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#EED9DD] text-xs font-semibold uppercase tracking-[0.2em] text-[#9D4E5E] shadow-2xs">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Welcome to AMA Beauty
                   </div>
-                </button>
+
+                  <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#2F191E] leading-[1.05] tracking-tight">
+                    Beauty With a Purpose
+                    <span className="block text-2xl sm:text-3xl italic font-normal text-[#9D4E5E] mt-2">
+                      Confidence with every touch.
+                    </span>
+                  </h1>
+
+                  <p className="text-sm sm:text-base text-[#5E3E45] leading-relaxed max-w-lg">
+                    At AMA Beauty, we believe that beauty should be kind to you and the world
+                    around you. Our products are{' '}
+                    <strong className="font-semibold text-[#2F191E]">vegan</strong>,{' '}
+                    <strong className="font-semibold text-[#2F191E]">cruelty-free</strong>, and
+                    designed to bring out your natural beauty.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <a
+                      href="#shop"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white font-medium text-sm transition-all shadow-md"
+                    >
+                      Shop Collection
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-medium text-sm transition-all shadow-md"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Chat on WhatsApp
+                    </a>
+                  </div>
+
+                  {/* Trust Badges */}
+                  <div className="pt-2 flex flex-wrap items-center gap-5 text-xs font-medium text-[#5E3E45]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Leaf className="w-4 h-4 text-[#9D4E5E]" /> 100% Vegan
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Heart className="w-4 h-4 text-[#9D4E5E]" /> Cruelty-Free
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#9D4E5E]" /> Shea &amp; Vitamin E
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right Hero Image Container */}
+                <div className="lg:col-span-6 h-full relative">
+                  <img
+                    src="/images/hero-launch.jpg"
+                    alt="AMA Beauty Website Launch Collection"
+                    className="w-full h-full min-h-[340px] lg:min-h-[520px] object-cover object-center"
+                  />
+                  <div className="hidden lg:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#F5DCE1] to-transparent pointer-events-none" />
+                </div>
+              </div>
+
+              {/* 3-Card Quick Showcase Strip (below Hero Container) */}
+              <div className="mt-6 grid sm:grid-cols-3 gap-4">
+                {[PRODUCTS[0], PRODUCTS[1], PRODUCTS[3]].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveProduct(item)}
+                    className="group flex items-center gap-4 p-3 rounded-2xl bg-white/90 backdrop-blur-xs border border-[#EED9DD] hover:border-[#9D4E5E] shadow-xs hover:shadow-md transition-all text-left cursor-pointer"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-20 h-20 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9D4E5E]">
+                        {item.category}
+                      </p>
+                      <h3 className="font-editorial text-xl font-semibold text-[#2F191E] truncate">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs text-[#6E4E55] mt-0.5">${item.price} • View details</p>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
         {/* VALUES STRIP */}
         <section className="border-y border-[#EED9DD] bg-white/70">
