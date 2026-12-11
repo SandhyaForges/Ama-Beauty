@@ -150,34 +150,40 @@ export default function App() {
             {/* Right Visual Collage */}
             <div className="lg:col-span-6 relative">
               <div className="relative mx-auto max-w-lg">
-                {/* Main Campaign Poster */}
-                <div className="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white">
+                {/* Main Hero Product Flatlay */}
+                <div className="rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[4/5]">
                   <img
-                    src="/images/campaign.png"
-                    alt="AMA Beauty Expanding Online"
-                    className="w-full h-auto object-cover"
+                    src="/images/products/IMG_1557.jpg"
+                    alt="AMA Beauty 9-Shade Rose Palette and Velvet Matte Lipstick"
+                    className="w-full h-full object-cover"
                   />
+                </div>
+
+                {/* Top-Right Vegan Pill */}
+                <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-[#EED9DD] absolute -top-4 -right-4 text-xs font-semibold text-[#9D4E5E]">
+                  <Heart className="w-3.5 h-3.5 fill-current" />
+                  Vegan &amp; Cruelty-Free
                 </div>
 
                 {/* Floating Product Spotlight Card */}
                 <button
                   type="button"
-                  onClick={() => setActiveProduct(PRODUCTS[0])}
+                  onClick={() => setActiveProduct(PRODUCTS[3])}
                   className="hidden sm:flex items-center gap-3.5 p-3 pr-5 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl border border-[#EED9DD] absolute -bottom-6 -left-6 hover:scale-[1.02] transition-transform cursor-pointer text-left"
                 >
                   <img
-                    src="/images/products/IMG_1560.jpg"
-                    alt="AMA 9-Shade Rose Palette"
+                    src="/images/products/IMG_1553.jpg"
+                    alt="Lovestruck 211 Blush — Berry Rose"
                     className="w-16 h-16 rounded-xl object-cover"
                   />
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9D4E5E]">
-                      Signature Palette
+                      Fan Favorite
                     </p>
                     <p className="font-editorial text-lg font-semibold text-[#2F191E]">
-                      9-Shade Rose Palette
+                      Lovestruck 211 Blush
                     </p>
-                    <p className="text-xs text-[#6E4E55]">$34 • Tap to explore</p>
+                    <p className="text-xs text-[#6E4E55]">$26 • Tap to explore</p>
                   </div>
                 </button>
               </div>
