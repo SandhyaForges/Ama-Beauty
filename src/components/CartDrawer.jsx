@@ -16,12 +16,9 @@ import { formatOMR } from '../data/products';
 export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemove, onClear }) {
   const [step, setStep] = useState('cart'); // 'cart' | 'address' | 'sent'
   const [form, setForm] = useState({
-    name: '',
+    city: '',
     phone: '',
     address: '',
-    city: '',
-    pincode: '',
-    notes: '',
   });
   const [error, setError] = useState('');
 
@@ -37,8 +34,8 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
 
   const handleConfirmOrder = (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim() || !form.address.trim() || !form.city.trim() || !form.pincode.trim()) {
-      setError('Please fill in all required delivery details.');
+    if (!form.city.trim() || !form.phone.trim() || !form.address.trim()) {
+      setError('Please fill in your city, phone number, and address.');
       return;
     }
     setError('');
@@ -59,15 +56,10 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
       `*Total Amount:* ${formatOMR(subtotal)}`,
       '',
       '*Delivery Details:*',
-      `• Name: ${form.name.trim()}`,
+      `• City: ${form.city.trim()}`,
       `• Phone: ${form.phone.trim()}`,
       `• Address: ${form.address.trim()}`,
-      `• City: ${form.city.trim()}`,
-      `• Pincode: ${form.pincode.trim()}`,
-      form.notes.trim() ? `• Notes: ${form.notes.trim()}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
+    ].join('\n');
 
     window.open(getWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
     setStep('sent');
@@ -264,51 +256,26 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
                 <input
                   type="text"
                   required
-                  placeholder="Full Name *"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="City *"
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
                 />
                 <input
                   type="tel"
                   required
-                  placeholder="Phone / WhatsApp Number *"
+                  placeholder="Phone Number *"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
                 />
                 <textarea
                   required
-                  rows={2}
-                  placeholder="House / Street Address / Area *"
+                  rows={3}
+                  placeholder="Address *"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E] resize-none"
-                />
-                <div className="grid grid-cols-2 gap-3">
-                  <input
-                    type="text"
-                    required
-                    placeholder="City / Wilayat *"
-                    value={form.city}
-                    onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
-                  />
-                  <input
-                    type="text"
-                    required
-                    placeholder="Pincode / Postal *"
-                    value={form.pincode}
-                    onChange={(e) => setForm({ ...form, pincode: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
-                  />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Delivery Notes (optional)"
-                  value={form.notes}
-                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
                 />
               </div>
             </form>
