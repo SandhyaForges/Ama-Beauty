@@ -8,17 +8,14 @@ import {
   Eye,
   MessageCircle,
   Sparkles,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
+  Award,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import Silk from './components/Silk';
 import { PRODUCTS, formatOMR } from './data/products';
-import { getWhatsAppUrl, WHATSAPP_DISPLAY } from './utils/whatsapp';
+import { getWhatsAppUrl } from './utils/whatsapp';
 
 const CATEGORIES = ['All', 'Eyes', 'Lips', 'Face', 'Cheeks'];
 
@@ -28,10 +25,6 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState([]);
   const [cardVariantIdx, setCardVariantIdx] = useState({});
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-  const [contactForm, setContactForm] = useState({ name: '', phone: '', message: '' });
-  const [contactSent, setContactSent] = useState(false);
 
   const filteredProducts =
     selectedCategory === 'All'
@@ -91,18 +84,11 @@ export default function App() {
     );
   };
 
-  const handleNewsletter = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
-
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FFFCFC] text-[#2F191E]">
-      {/* Subtle ReactBits Silk Background (grain = 0) */}
-      <div className="fixed inset-0 z-0 opacity-18">
-        <Silk speed={3} scale={1.1} color="#F2C8D1" noiseIntensity={0} rotation={0.15} />
+    <div className="relative min-h-screen flex flex-col bg-[#FDF6F7]/30 text-[#2F191E]">
+      {/* ReactBits Silk WebGL Background (grain = 0) */}
+      <div className="fixed inset-0 z-0 opacity-50">
+        <Silk speed={3} scale={1.1} color="#F2C4CE" noiseIntensity={0} rotation={0.15} />
       </div>
 
       <div className="relative z-10 flex flex-col min-h-screen">
@@ -112,7 +98,7 @@ export default function App() {
           {/* HERO SECTION — Airy Editorial Container */}
           <section className="pt-6 pb-10 px-4 sm:px-6 lg:px-8">
             <div className="max-w-6xl mx-auto">
-              <div className="relative overflow-hidden rounded-3xl bg-[#F8ECEF]/90 border border-[#F0DFE3] grid lg:grid-cols-12 items-center">
+              <div className="relative overflow-hidden rounded-3xl bg-[#F8ECEF]/75 backdrop-blur-md border border-[#F0DFE3] grid lg:grid-cols-12 items-center">
                 {/* Left Copy */}
                 <div className="lg:col-span-6 p-8 sm:p-12 space-y-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9D4E5E]">
@@ -195,7 +181,7 @@ export default function App() {
                 return (
                   <article
                     key={product.id}
-                    className="group bg-white/95 rounded-2xl border overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
+                    className="group bg-white/75 backdrop-blur-md rounded-2xl border overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
                     style={{ borderColor: `${activeVariant.hex}35` }}
                   >
                     <div
@@ -316,7 +302,7 @@ export default function App() {
               ].map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl bg-white/90 border border-[#F0DFE3] p-6 flex items-start gap-4"
+                  className="rounded-2xl bg-white/70 backdrop-blur-md border border-[#F0DFE3] p-6 flex items-start gap-4"
                 >
                   <div className="p-3 rounded-2xl bg-[#F8E3E7] text-[#9D4E5E] shrink-0">
                     <pillar.icon className="w-5 h-5" />
@@ -332,9 +318,9 @@ export default function App() {
             </div>
           </section>
 
-          {/* STORY & NEWSLETTER */}
-          <section id="story" className="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="rounded-3xl bg-[#F8ECEF]/85 border border-[#F0DFE3] p-8 sm:p-12 space-y-5">
+          {/* OUR PROMISE */}
+          <section id="story" className="py-12 pb-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="rounded-3xl bg-[#F8ECEF]/70 backdrop-blur-md border border-[#F0DFE3] p-8 sm:p-12 space-y-6">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#9D4E5E]">
                 <ShieldCheck className="w-4 h-4" />
                 Our Promise
@@ -343,143 +329,27 @@ export default function App() {
                 Discover your beauty, express your style, and feel confident every day with AMA
                 Beauty 💗
               </h2>
-              <p className="text-sm text-[#6E4E55] max-w-xl mx-auto">
-                Join our list for new shade drops, or message us anytime on WhatsApp for product
-                details and quick orders.
+              <p className="text-sm text-[#6E4E55] max-w-xl mx-auto leading-relaxed">
+                Every AMA Beauty formula is thoughtfully crafted to be kind to your skin and kind to
+                the world—delivering rich, effortless color with zero compromise.
               </p>
 
-              <div className="pt-2 max-w-md mx-auto">
-                {subscribed ? (
-                  <div className="p-3.5 rounded-2xl bg-white text-sm text-[#9D4E5E] font-medium">
-                    You&apos;re on the list! Watch your inbox for new AMA Beauty drops 💗
-                  </div>
-                ) : (
-                  <form onSubmit={handleNewsletter} className="flex gap-2">
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email"
-                      className="flex-1 px-4 py-2.5 rounded-full bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
-                    />
-                    <button
-                      type="submit"
-                      className="px-5 py-2.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white text-sm font-medium transition-colors shrink-0 cursor-pointer"
-                    >
-                      Join
-                    </button>
-                  </form>
-                )}
-              </div>
-            </div>
-          </section>
-
-          {/* CONTACT SECTION */}
-          <section id="contact" className="pb-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl bg-white/95 border border-[#F0DFE3] p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-5 space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9D4E5E]">
-                  Get in Touch
-                </p>
-                <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2F191E]">
-                  Contact AMA Beauty
-                </h2>
-                <p className="text-sm text-[#6E4E55] leading-relaxed">
-                  Have a question about our shades or your order? Reach out anytime—we&apos;re happy
-                  to help.
-                </p>
-
-                <div className="pt-2 space-y-3 text-sm text-[#2F191E]">
-                  <div className="flex items-center gap-3">
-                    <span className="p-2 rounded-full bg-[#F8E3E7] text-[#9D4E5E]">
-                      <Phone className="w-4 h-4" />
-                    </span>
-                    <a
-                      href={`tel:+96892263319`}
-                      className="font-medium hover:text-[#9D4E5E] transition-colors"
-                    >
-                      {WHATSAPP_DISPLAY}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="p-2 rounded-full bg-[#F8E3E7] text-[#9D4E5E]">
-                      <MapPin className="w-4 h-4" />
-                    </span>
-                    <span className="text-[#6E4E55]">Sultanate of Oman</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="p-2 rounded-full bg-[#F8E3E7] text-[#9D4E5E]">
-                      <Clock className="w-4 h-4" />
-                    </span>
-                    <span className="text-[#6E4E55]">Daily • 9:00 AM – 9:00 PM</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="md:col-span-7">
-                {contactSent ? (
-                  <div className="p-6 rounded-2xl bg-[#FDF6F7] border border-[#EED9DD] text-center space-y-2">
-                    <p className="font-editorial text-2xl font-semibold text-[#2F191E]">
-                      Message Sent! 💗
-                    </p>
-                    <p className="text-xs text-[#6E4E55]">
-                      Thank you for reaching out to AMA Beauty. We&apos;ll get back to you soon!
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setContactSent(false);
-                        setContactForm({ name: '', phone: '', message: '' });
-                      }}
-                      className="mt-2 px-4 py-1.5 rounded-full bg-[#9D4E5E] text-white text-xs font-medium cursor-pointer"
-                    >
-                      Send Another
-                    </button>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setContactSent(true);
-                    }}
-                    className="space-y-3"
+              <div className="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                {[
+                  { icon: Heart, label: 'Cruelty-Free', sub: 'Never tested on animals' },
+                  { icon: Award, label: 'Best Quality', sub: 'Rich, blendable pigments' },
+                  { icon: Leaf, label: '100% Vegan', sub: 'Clean, plant-derived care' },
+                  { icon: Sparkles, label: 'Skin-Loving', sub: 'Shea Butter & Vitamin E' },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="p-3.5 rounded-2xl bg-white/75 backdrop-blur-xs border border-[#EED9DD] space-y-1"
                   >
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        required
-                        placeholder="Your Name"
-                        value={contactForm.name}
-                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#FDF6F7] border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
-                      />
-                      <input
-                        type="tel"
-                        required
-                        placeholder="Phone Number"
-                        value={contactForm.phone}
-                        onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#FDF6F7] border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
-                      />
-                    </div>
-                    <textarea
-                      required
-                      rows={3}
-                      placeholder="How can we help you?"
-                      value={contactForm.message}
-                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#FDF6F7] border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E] resize-none"
-                    />
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white text-sm font-medium transition-colors cursor-pointer"
-                    >
-                      <Send className="w-4 h-4" />
-                      Send Message
-                    </button>
-                  </form>
-                )}
+                    <item.icon className="w-4 h-4 text-[#9D4E5E]" />
+                    <p className="text-xs font-semibold text-[#2F191E]">{item.label}</p>
+                    <p className="text-[11px] text-[#6E4E55] leading-snug">{item.sub}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
