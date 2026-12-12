@@ -15,7 +15,7 @@ import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import Silk from './components/Silk';
 import { PRODUCTS, formatOMR } from './data/products';
-import { getWhatsAppUrl, WHATSAPP_DISPLAY } from './utils/whatsapp';
+import { getWhatsAppUrl } from './utils/whatsapp';
 
 const CATEGORIES = ['All', 'Eyes', 'Lips', 'Face', 'Cheeks'];
 
@@ -364,13 +364,6 @@ export default function App() {
               </span>
               <span className="text-[#C7A5AC]">• Beauty with a purpose</span>
             </div>
-
-            <a
-              href="tel:+96892263319"
-              className="text-[#F8E3E7] hover:text-white transition-colors"
-            >
-              Contact: {WHATSAPP_DISPLAY}
-            </a>
 
             <p className="text-[#C7A5AC] text-center sm:text-right">
               © {new Date().getFullYear()} AMA Beauty. All rights reserved.
