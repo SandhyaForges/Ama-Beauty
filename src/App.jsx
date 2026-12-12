@@ -8,13 +8,17 @@ import {
   Eye,
   MessageCircle,
   Sparkles,
+  Phone,
+  MapPin,
+  Clock,
+  Send,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import Silk from './components/Silk';
 import { PRODUCTS, formatOMR } from './data/products';
-import { getWhatsAppUrl } from './utils/whatsapp';
+import { getWhatsAppUrl, WHATSAPP_DISPLAY } from './utils/whatsapp';
 
 const CATEGORIES = ['All', 'Eyes', 'Lips', 'Face', 'Cheeks'];
 
@@ -26,6 +30,8 @@ export default function App() {
   const [cardVariantIdx, setCardVariantIdx] = useState({});
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [contactForm, setContactForm] = useState({ name: '', phone: '', message: '' });
+  const [contactSent, setContactSent] = useState(false);
 
   const filteredProducts =
     selectedCategory === 'All'
@@ -362,6 +368,115 @@ export default function App() {
                       className="px-5 py-2.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white text-sm font-medium transition-colors shrink-0 cursor-pointer"
                     >
                       Join
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* CONTACT SECTION */}
+          <section id="contact" className="pb-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl bg-white/95 border border-[#F0DFE3] p-8 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-5 space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9D4E5E]">
+                  Get in Touch
+                </p>
+                <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2F191E]">
+                  Contact AMA Beauty
+                </h2>
+                <p className="text-sm text-[#6E4E55] leading-relaxed">
+                  Have a question about our shades or your order? Reach out anytime—we&apos;re happy
+                  to help.
+                </p>
+
+                <div className="pt-2 space-y-3 text-sm text-[#2F191E]">
+                  <div className="flex items-center gap-3">
+                    <span className="p-2 rounded-full bg-[#F8E3E7] text-[#9D4E5E]">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <a
+                      href={`tel:+96892263319`}
+                      className="font-medium hover:text-[#9D4E5E] transition-colors"
+                    >
+                      {WHATSAPP_DISPLAY}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="p-2 rounded-full bg-[#F8E3E7] text-[#9D4E5E]">
+                      <MapPin className="w-4 h-4" />
+                    </span>
+                    <span className="text-[#6E4E55]">Sultanate of Oman</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="p-2 rounded-full bg-[#F8E3E7] text-[#9D4E5E]">
+                      <Clock className="w-4 h-4" />
+                    </span>
+                    <span className="text-[#6E4E55]">Daily • 9:00 AM – 9:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="md:col-span-7">
+                {contactSent ? (
+                  <div className="p-6 rounded-2xl bg-[#FDF6F7] border border-[#EED9DD] text-center space-y-2">
+                    <p className="font-editorial text-2xl font-semibold text-[#2F191E]">
+                      Message Sent! 💗
+                    </p>
+                    <p className="text-xs text-[#6E4E55]">
+                      Thank you for reaching out to AMA Beauty. We&apos;ll get back to you soon!
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setContactSent(false);
+                        setContactForm({ name: '', phone: '', message: '' });
+                      }}
+                      className="mt-2 px-4 py-1.5 rounded-full bg-[#9D4E5E] text-white text-xs font-medium cursor-pointer"
+                    >
+                      Send Another
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setContactSent(true);
+                    }}
+                    className="space-y-3"
+                  >
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        required
+                        placeholder="Your Name"
+                        value={contactForm.name}
+                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FDF6F7] border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
+                      />
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Phone Number"
+                        value={contactForm.phone}
+                        onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#FDF6F7] border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
+                      />
+                    </div>
+                    <textarea
+                      required
+                      rows={3}
+                      placeholder="How can we help you?"
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#FDF6F7] border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E] resize-none"
+                    />
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#9D4E5E] hover:bg-[#7F3A48] text-white text-sm font-medium transition-colors cursor-pointer"
+                    >
+                      <Send className="w-4 h-4" />
+                      Send Message
                     </button>
                   </form>
                 )}

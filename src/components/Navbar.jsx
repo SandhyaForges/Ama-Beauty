@@ -8,6 +8,7 @@ export default function Navbar({ cartCount, onOpenCart }) {
     { label: 'Shop', href: '#shop' },
     { label: 'Why AMA', href: '#why-ama' },
     { label: 'Our Story', href: '#story' },
+    { label: 'Contact', href: '#contact' },
   ];
 
   return (
