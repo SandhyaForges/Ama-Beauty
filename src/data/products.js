@@ -26,7 +26,15 @@ export const PRODUCTS = [
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: '9-Shade Rose Palette', hex: '#BA6D75', image: '/images/products/IMG_2294.PNG' },
+      { name: 'Shiny', hex: '#BA6D75', image: '/images/products/IMG_2294.PNG' },
+      { name: 'Love', hex: '#8C5C4E', image: '/images/products/IMG_2294.PNG' },
+      { name: 'Gleamy', hex: '#927971', image: '/images/products/IMG_1613.jpg' },
+      { name: 'Light', hex: '#D4B699', image: '/images/products/IMG_1560.jpg' },
+      { name: 'Secret', hex: '#8A4128', image: '/images/products/IMG_2294.PNG' },
+      { name: 'Stars', hex: '#8B6B65', image: '/images/products/IMG_1613.jpg' },
+      { name: 'Natural', hex: '#A76A3B', image: '/images/products/IMG_1560.jpg' },
+      { name: 'Magic', hex: '#57282B', image: '/images/products/IMG_2294.PNG' },
+      { name: 'Deep', hex: '#694025', image: '/images/products/IMG_1613.jpg' },
     ],
   },
   {

@@ -181,8 +181,11 @@ export default function App() {
                 return (
                   <article
                     key={product.id}
-                    className="group bg-white/75 backdrop-blur-md rounded-2xl border overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col"
-                    style={{ borderColor: `${activeVariant.hex}35` }}
+                    className="group backdrop-blur-md rounded-2xl border-2 overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col"
+                    style={{
+                      borderColor: `${activeVariant.hex}70`,
+                      background: `linear-gradient(180deg, ${activeVariant.hex}18 0%, ${activeVariant.hex}38 100%)`,
+                    }}
                   >
                     <div
                       onClick={() => setActiveProduct(product)}
@@ -235,9 +238,12 @@ export default function App() {
                         )}
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#F6ECEE] flex items-center justify-between gap-3">
+                      <div
+                        className="mt-4 pt-3 border-t flex items-center justify-between gap-3 transition-colors"
+                        style={{ borderColor: `${activeVariant.hex}30` }}
+                      >
                         {/* Clickable Color Swatches */}
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           {product.variants.map((v, idx) => {
                             const selected = vIdx === idx;
                             return (
@@ -248,14 +254,14 @@ export default function App() {
                                 onClick={() =>
                                   setCardVariantIdx((prev) => ({ ...prev, [product.id]: idx }))
                                 }
-                                className={`w-5 h-5 rounded-full transition-transform cursor-pointer ${
-                                  selected
-                                    ? 'scale-115 ring-2 ring-offset-1'
-                                    : 'opacity-80 hover:opacity-100'
+                                className={`w-4.5 h-4.5 rounded-full transition-transform cursor-pointer ${
+                                  selected ? 'scale-115' : 'opacity-85 hover:opacity-100 hover:scale-110'
                                 }`}
                                 style={{
                                   backgroundColor: v.hex,
-                                  ringColor: selected ? v.hex : undefined,
+                                  boxShadow: selected
+                                    ? `0 0 0 2px #ffffff, 0 0 0 4px ${v.hex}`
+                                    : '0 1px 2px rgba(0,0,0,0.12)',
                                 }}
                                 aria-label={`Select ${v.name}`}
                               />
@@ -267,7 +273,7 @@ export default function App() {
                           type="button"
                           onClick={() => handleAddToCart(product, activeVariant)}
                           style={{ backgroundColor: activeVariant.hex }}
-                          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shadow-2xs"
+                          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full hover:opacity-90 text-white text-xs font-medium transition-all cursor-pointer shadow-xs shrink-0"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           Add to Bag
