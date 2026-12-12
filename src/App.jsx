@@ -110,7 +110,7 @@ export default function App() {
                 {/* Left Copy */}
                 <div className="lg:col-span-6 p-8 sm:p-12 space-y-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9D4E5E]">
-                    Welcome to AMA Beauty
+                    Welcome to AMA Beauty by Amani
                   </p>
 
                   <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#2F191E] leading-[1.08] tracking-tight">
@@ -344,7 +344,7 @@ export default function App() {
               </div>
               <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#2F191E] leading-tight">
                 Discover your beauty, express your style, and feel confident every day with AMA
-                Beauty 💗
+                Beauty by Amani 💗
               </h2>
               <p className="text-sm text-[#6E4E55] max-w-xl mx-auto">
                 Join our list for new shade drops, or message us anytime on WhatsApp for product
@@ -384,7 +384,7 @@ export default function App() {
           <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-3">
               <span className="font-editorial text-lg font-semibold tracking-wide text-white">
-                AMA BEAUTY
+                AMA BEAUTY <span className="italic font-normal text-[#F8E3E7]">by Amani</span>
               </span>
               <span className="text-[#C7A5AC]">• Beauty with a purpose</span>
             </div>
@@ -400,7 +400,7 @@ export default function App() {
             </a>
 
             <p className="text-[#C7A5AC] text-center md:text-right">
-              © {new Date().getFullYear()} AMA Beauty. All rights reserved.
+              © {new Date().getFullYear()} AMA Beauty by Amani. All rights reserved.
             </p>
           </div>
         </footer>
