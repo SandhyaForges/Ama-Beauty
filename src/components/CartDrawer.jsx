@@ -16,6 +16,7 @@ import { formatOMR } from '../data/products';
 export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemove, onClear }) {
   const [step, setStep] = useState('cart'); // 'cart' | 'address' | 'sent'
   const [form, setForm] = useState({
+    name: '',
     city: '',
     phone: '',
     address: '',
@@ -34,8 +35,8 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
 
   const handleConfirmOrder = (e) => {
     e.preventDefault();
-    if (!form.city.trim() || !form.phone.trim() || !form.address.trim()) {
-      setError('Please fill in your city, phone number, and address.');
+    if (!form.name.trim() || !form.city.trim() || !form.phone.trim() || !form.address.trim()) {
+      setError('Please fill in your name, city, phone number, and address.');
       return;
     }
     setError('');
@@ -56,6 +57,7 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
       `*Total Amount:* ${formatOMR(subtotal)}`,
       '',
       '*Delivery Details:*',
+      `• Name: ${form.name.trim()}`,
       `• City: ${form.city.trim()}`,
       `• Phone: ${form.phone.trim()}`,
       `• Address: ${form.address.trim()}`,
@@ -253,6 +255,14 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQty, onRemo
                   </p>
                 )}
 
+                <input
+                  type="text"
+                  required
+                  placeholder="Name *"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#EED9DD] text-sm text-[#2F191E] placeholder:text-[#9D7B82] focus:outline-none focus:border-[#9D4E5E]"
+                />
                 <input
                   type="text"
                   required
