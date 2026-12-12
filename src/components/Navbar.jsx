@@ -1,6 +1,5 @@
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { getWhatsAppUrl } from '../utils/whatsapp';
 
 export default function Navbar({ cartCount, onOpenCart }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -39,14 +38,6 @@ export default function Navbar({ cartCount, onOpenCart }) {
                 {link.label}
               </a>
             ))}
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-1.5 rounded-full text-sm font-medium text-[#6E4E55] hover:text-[#25D366] hover:bg-[#25D366]/10 transition-all tracking-wide whitespace-nowrap"
-            >
-              Contact
-            </a>
           </div>
 
           {/* Right Corner: Bag + Mobile Menu */}

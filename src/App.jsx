@@ -14,7 +14,7 @@ import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import Silk from './components/Silk';
 import { PRODUCTS, formatOMR } from './data/products';
-import { getWhatsAppUrl, WHATSAPP_DISPLAY } from './utils/whatsapp';
+import { getWhatsAppUrl } from './utils/whatsapp';
 
 const CATEGORIES = ['All', 'Eyes', 'Lips', 'Face', 'Cheeks'];
 
@@ -134,15 +134,6 @@ export default function App() {
                     >
                       Shop Collection
                       <ArrowRight className="w-4 h-4" />
-                    </a>
-                    <a
-                      href={getWhatsAppUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#F8E3E7] text-[#2F191E] border border-[#EED9DD] font-medium text-sm transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                      WhatsApp Us
                     </a>
                   </div>
                 </div>
@@ -381,7 +372,7 @@ export default function App() {
 
         {/* FOOTER */}
         <footer className="bg-[#2F191E] text-[#F8E3E7] py-8 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-3">
               <span className="font-editorial text-lg font-semibold tracking-wide text-white">
                 AMA BEAUTY <span className="italic font-normal text-[#F8E3E7]">by Amani</span>
@@ -389,17 +380,7 @@ export default function App() {
               <span className="text-[#C7A5AC]">• Beauty with a purpose</span>
             </div>
 
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/40 transition-colors font-medium"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              WhatsApp: {WHATSAPP_DISPLAY}
-            </a>
-
-            <p className="text-[#C7A5AC] text-center md:text-right">
+            <p className="text-[#C7A5AC] text-center sm:text-right">
               © {new Date().getFullYear()} AMA Beauty. All rights reserved.
             </p>
           </div>
