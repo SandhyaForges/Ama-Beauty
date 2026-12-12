@@ -1,87 +1,7 @@
 export function formatOMR(amount) {
   const num = Number(amount);
-  return `${Number.isInteger(num) ? num : num.toFixed(1)} OMR`;
+  return `OMR ${Number.isInteger(num) ? num : num.toFixed(3)}`;
 }
-
-export const PALETTE_SHADES = [
-  {
-    name: 'Love',
-    finish: 'Velvet Matte',
-    hex: '#8C5C4E',
-    description: 'Warm rosy-cocoa transition shade for soft everyday definition.',
-  },
-  {
-    name: 'Gleamy',
-    finish: 'Metallic Shimmer',
-    hex: '#927971',
-    description: 'Reflective taupe-bronze sparkle that catches light with one swipe.',
-  },
-  {
-    name: 'Light',
-    finish: 'Silky Matte',
-    hex: '#D4B699',
-    description: 'Creamy champagne-bisque base for effortless blending and browbone lift.',
-  },
-  {
-    name: 'Secret',
-    finish: 'Velvet Matte',
-    hex: '#8A4128',
-    description: 'Rich spiced terracotta-auburn for sultry warmth and depth.',
-  },
-  {
-    name: 'Stars',
-    finish: 'Metallic Shimmer',
-    hex: '#8B6B65',
-    description: 'Luminous rose-taupe shimmer infused with multidimensional pearl.',
-  },
-  {
-    name: 'Natural',
-    finish: 'Velvet Matte',
-    hex: '#A76A3B',
-    description: 'Sunlit caramel-ochre that sculpts and warms the crease.',
-  },
-  {
-    name: 'Magic',
-    finish: 'Deep Matte',
-    hex: '#57282B',
-    description: 'Intense plum-espresso for smoky liner looks and dramatic outer corners.',
-  },
-  {
-    name: 'Shiny',
-    finish: 'Metallic Shimmer',
-    hex: '#BA6D75',
-    description: 'Signature dusty-rose petal shimmer with a plush foil finish.',
-  },
-  {
-    name: 'Deep',
-    finish: 'Velvet Matte',
-    hex: '#694025',
-    description: 'Grounding rich chocolate brown for timeless definition.',
-  },
-];
-
-export const LIP_SHADES = [
-  {
-    name: 'Crimson Touch',
-    hex: '#C41E30',
-    description: 'Bold, confidence-boosting classic red with a weightless finish.',
-  },
-  {
-    name: 'Rich Cocoa',
-    hex: '#7C4D3A',
-    description: 'Deep espresso-brown nude crafted for effortless day-to-night wear.',
-  },
-  {
-    name: 'Warm Nude',
-    hex: '#A66E4E',
-    description: 'Soft caramel-nude that enhances your natural lip tone.',
-  },
-  {
-    name: 'Petal Pink',
-    hex: '#D46A84',
-    description: 'Soft rosy-pink tint for fresh, everyday natural radiance.',
-  },
-];
 
 export const PRODUCTS = [
   {
@@ -90,26 +10,23 @@ export const PRODUCTS = [
     subtitle: '9-Shade Rose Palette • Mattes & Shimmers',
     category: 'Eyes',
     price: 5,
+    priceLabel: 'OMR 5',
     badge: 'Bestseller',
-    image: '/images/products/IMG_1560.jpg',
+    image: '/images/products/IMG_2294.PNG',
     gallery: [
-      '/images/products/IMG_1560.jpg',
+      '/images/products/IMG_2294.PNG',
       '/images/products/IMG_1613.jpg',
-      '/images/products/IMG_1561.jpg',
-      '/images/products/IMG_1575.jpg',
+      '/images/products/IMG_1560.jpg',
     ],
     description:
-      'Housed in our signature textured rose-pink mirrored case, this 9-pan vegan eyeshadow palette pairs buttery matte neutrals with high-impact rose and bronze shimmers—Love, Gleamy, Light, Secret, Stars, Natural, Magic, Shiny, and Deep.',
+      'Housed in our signature textured rose-pink mirrored case, this 9-pan vegan eyeshadow palette pairs buttery matte neutrals with luminous shimmers—Love, Gleamy, Light, Secret, Stars, Natural, Magic, Shiny, and Deep.',
     highlights: [
       '9 curated matte & shimmer pans',
       'Built-in vanity mirror',
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Shiny (Rose Shimmer)', hex: '#BA6D75', image: '/images/products/IMG_1560.jpg' },
-      { name: 'Love (Rosy Cocoa)', hex: '#8C5C4E', image: '/images/products/IMG_1613.jpg' },
-      { name: 'Secret (Terracotta)', hex: '#8A4128', image: '/images/products/IMG_1561.jpg' },
-      { name: 'Magic (Deep Plum)', hex: '#57282B', image: '/images/products/IMG_1575.jpg' },
+      { name: '9-Shade Rose Palette', hex: '#BA6D75', image: '/images/products/IMG_2294.PNG' },
     ],
   },
   {
@@ -118,40 +35,49 @@ export const PRODUCTS = [
     subtitle: 'Shea Butter & Vitamin E Infused',
     category: 'Lips',
     price: 3.5,
-    badge: 'Vegan Formula',
-    image: '/images/products/IMG_1550.jpg',
+    priceLabel: 'OMR 3.500',
+    badge: '3 Shades',
+    image: '/images/products/IMG_2281.PNG',
     gallery: [
+      '/images/products/IMG_2281.PNG',
       '/images/products/IMG_1550.jpg',
     ],
     description:
-      'Cushiony, high-shine lip gloss in sleek blush-pink AMA Beauty packaging. Formulated with nourishing Shea Butter (Butyrospermum Parkii) and Tocopherol (Vitamin E) so lips feel soft, plump, and hydrated all day.',
+      'Cushiony, high-shine lip gloss in sleek blush-pink AMA Beauty packaging. Formulated with nourishing Shea Butter and Vitamin E so lips feel soft, plump, and hydrated all day.',
     highlights: [
       'Enriched with Shea Butter & Vitamin E',
-      'Non-sticky luminous shine',
+      'Available in Crystal, Mocha & Sweet',
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Signature Pink', hex: '#D46A84', image: '/images/products/IMG_1550.jpg' },
+      { name: 'Crystal', hex: '#E6B8C4', image: '/images/products/IMG_2281.PNG' },
+      { name: 'Mocha', hex: '#94614F', image: '/images/products/IMG_2281.PNG' },
+      { name: 'Sweet', hex: '#D66886', image: '/images/products/IMG_2281.PNG' },
     ],
   },
   {
     id: 'highlighter',
     name: 'Highlighter',
-    subtitle: 'Petal Shimmer Pressed Glow Compact',
+    subtitle: 'Luminous Pressed Glow Compact',
     category: 'Face',
     price: 3.5,
-    badge: 'Luminous Glow',
-    image: '/images/products/IMG_1530.jpg',
-    gallery: ['/images/products/IMG_1530.jpg'],
+    priceLabel: 'OMR 3.500',
+    badge: '2 Shades',
+    image: '/images/products/IMG_2298.PNG',
+    gallery: [
+      '/images/products/IMG_2298.PNG',
+      '/images/products/IMG_2292.PNG',
+    ],
     description:
-      'A sparkling pink-lilac pressed highlighter tucked inside a pocket-sized blush mirrored compact. Tap onto cheekbones, brow bones, or eyelids for an instant glass-petal glow.',
+      'Micro-fine luminous pressed highlighter tucked inside a pocket-sized blush mirrored compact. Tap onto cheekbones, brow bones, or eyelids for an instant radiant glow.',
     highlights: [
-      'Micro-fine luminous pearl',
+      'Available in Rosy Shade (04) & Shimmer Shade (02)',
       'Built-in compact mirror',
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Petal Lilac Glow', hex: '#D08BAE', image: '/images/products/IMG_1530.jpg' },
+      { name: 'Rosy Shade – No. 04', hex: '#D86E9A', image: '/images/products/IMG_2298.PNG' },
+      { name: 'Shimmer Shade – No. 02', hex: '#D88A74', image: '/images/products/IMG_2292.PNG' },
     ],
   },
   {
@@ -160,44 +86,49 @@ export const PRODUCTS = [
     subtitle: 'Precision Velvet Contour',
     category: 'Lips',
     price: 2,
-    badge: 'Everyday Essential',
-    image: '/images/products/IMG_1576.jpg',
+    priceLabel: 'OMR 2',
+    badge: '3 Shades',
+    image: '/images/products/IMG_3739.PNG',
     gallery: [
-      '/images/products/IMG_1576.jpg',
+      '/images/products/IMG_3739.PNG',
+      '/images/products/IMG_2290.PNG',
     ],
     description:
       'Ultra-creamy, long-wearing lip liner that glides on effortlessly without tugging. Shapes, defines, and pairs seamlessly with our Lip Gloss for fuller-looking lips.',
     highlights: [
+      'Available in Dark Brown (16), Light Brown (11) & Red (08)',
       'Smooth, tug-free glide',
-      'Long-wearing rich pigment',
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Classic Rose', hex: '#9D4E5E', image: '/images/products/IMG_1576.jpg' },
+      { name: 'Dark Brown – No. 16', hex: '#6D4031', image: '/images/products/IMG_3739.PNG' },
+      { name: 'Light Brown – No. 11', hex: '#A85D3B', image: '/images/products/IMG_3739.PNG' },
+      { name: 'Red – No. 08', hex: '#C81D32', image: '/images/products/IMG_3739.PNG' },
     ],
   },
   {
     id: 'blush',
     name: 'Blush',
-    subtitle: 'Lovestruck 211 Silky Cheek Compact',
+    subtitle: 'Silky Pressed Cheek Compact',
     category: 'Cheeks',
     price: 3,
-    badge: 'Fan Favorite',
-    image: '/images/products/IMG_1553.jpg',
+    priceLabel: 'OMR 3.000',
+    badge: '2 Shades',
+    image: '/images/products/IMG_2296.PNG',
     gallery: [
-      '/images/products/IMG_1553.jpg',
-      '/images/products/IMG_1552.jpg',
+      '/images/products/IMG_2296.PNG',
+      '/images/products/IMG_2310.PNG',
     ],
     description:
-      'Our Lovestruck 211 pressed cheek blush in a travel-ready mirrored compact and signature silver AMA Beauty box. Finely milled vegan pigments blend effortlessly for a natural, healthy flush.',
+      'Silky pressed cheek blush in a travel-ready mirrored compact and signature silver AMA Beauty box. Finely milled vegan pigments blend effortlessly for a natural, healthy flush.',
     highlights: [
-      'Buildable, blendable pigment',
+      'Available in Soft Pink (11) & Peach (07)',
       'Travel-friendly mirrored compact',
       '100% Vegan & Cruelty-Free',
     ],
     variants: [
-      { name: 'Berry Rose (211)', hex: '#B02E5C', image: '/images/products/IMG_1553.jpg' },
-      { name: 'Terracotta Glow (211)', hex: '#B44327', image: '/images/products/IMG_1552.jpg' },
+      { name: 'Soft Pink – No. 11', hex: '#DC1C5E', image: '/images/products/IMG_2296.PNG' },
+      { name: 'Peach – No. 07', hex: '#D4381E', image: '/images/products/IMG_2310.PNG' },
     ],
   },
 ];

@@ -238,7 +238,7 @@ export default function App() {
                             className="text-sm font-semibold shrink-0 transition-colors"
                             style={{ color: activeVariant.hex }}
                           >
-                            {formatOMR(product.price)}
+                            {product.priceLabel || formatOMR(product.price)}
                           </span>
                         </div>
                         <p className="text-xs text-[#6E4E55] mt-0.5">{product.subtitle}</p>

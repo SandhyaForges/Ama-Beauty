@@ -106,7 +106,7 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               className="text-2xl font-semibold mt-4 transition-colors"
               style={{ color: variant.hex }}
             >
-              {formatOMR(product.price)}
+              {product.priceLabel || formatOMR(product.price)}
             </p>
 
             <p className="text-sm text-[#6E4E55] leading-relaxed mt-4">{product.description}</p>
@@ -173,11 +173,11 @@ export default function ProductModal({ product, onClose, onAddToCart }) {
               className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full hover:opacity-90 text-white font-medium text-sm transition-all shadow-md cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
-              Add to Bag — {formatOMR(product.price)}
+              Add to Bag — {product.priceLabel || formatOMR(product.price)}
             </button>
             <a
               href={getWhatsAppUrl(
-                `Hi AMA Beauty! 💗 I'd like to order "${product.name}" (Shade: ${variant.name}) — ${formatOMR(product.price)}.`
+                `Hi AMA Beauty! 💗 I'd like to order "${product.name}" (Shade: ${variant.name}) — ${product.priceLabel || formatOMR(product.price)}.`
               )}
               target="_blank"
               rel="noopener noreferrer"
